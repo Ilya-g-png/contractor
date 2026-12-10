@@ -1,18 +1,18 @@
 {
-  "contract_id": "contract-0003",
+  "contract_id": "contract-0004",
   "selected_item_ids": [
-    "collector-parser"
+    "collector-resolver"
   ],
   "selected_task_ids": [
-    "collector-parser"
+    "collector-resolver"
   ],
   "review_required": true,
   "reason": "Continue implementation of the selected acceptance item until criteria pass.",
   "criteria": [
-    "parse_static_imports(rel_path, raw_bytes) in scanner/src/dogwatch/collector/parser.py rejects UTF-16/UTF-32 BOMs and embedded \\x00 bytes up front, validates PEP 263 encoding cookies and codec decoding via tokenize.detect_encoding, and catches (SyntaxError, ValueError, UnicodeError, LookupError, RecursionError, MemoryError) around ast.parse(raw_bytes, filename=rel_path) to return Diagnostic(source='dogwatch', id=SOURCE_SYNTAX_INVALID, severity='error', message=...) with zero host-path leakage",
-    "AST traversal extracts RawImportItem records in lexical encounter order across Module, FunctionDef, AsyncFunctionDef, ClassDef, If, For, AsyncFor, While, With, AsyncWith, Try, TryStar, and Match, recording 1-indexed line = alias.lineno, column = alias.col_offset + 1, stmt_line = node.lineno, stmt_col = node.col_offset + 1, and canonical alias.name (ignoring alias.asname)",
-    "type_checking is True if and only if inside If.body of a positive guard resolving through active lexical bindings to typing.TYPE_CHECKING or typing_extensions.TYPE_CHECKING (including module/symbol aliases and from typing import *), and False in orelse (elif/else), negated not guards, compound and/or guards, if False:, unimported TYPE_CHECKING, or locally shadowed bindings",
-    "Unit tests in scanner/tests/collector/test_parser.py confirm zero RawImportItem records and zero diagnostics are emitted for __import__, importlib.import_module, exec, eval, __all__, and string literals, and top-level raise RuntimeError(...) source bytes are never executed",
+    "collect_python_imports(cfg) in scanner/src/dogwatch/collector/resolver.py (re-exported in scanner/src/dogwatch/collector/__init__.py with __all__ = ['CollectionResult', 'DiscoveredModule', 'ImportEdge', 'LocalModuleIndex', 'collect_python_imports']) completes discover_packages(cfg) across all declared cfg.packages before resolving imports in any file, returning CollectionResult with canonically sorted modules, edges, and sort_diagnostics-ordered diagnostics",
+    "resolve_file_imports(source_file, items, module_index) resolves direct import items to target_module == qualified_name == item.imported_name, skips from __future__ import ... with zero edges and zero diagnostics, resolves from <base> import * to target_module == qualified_name == base, and disambiguates from <base> import <name> to target_module == qualified_name == f'{base}.{name}' when f'{base}.{name}' in module_index (including excluded local submodules and implicit namespace packages) versus (target_module=base, qualified_name=f'{base}.{name}') otherwise",
+    "Relative from imports (level >= 1) anchor at parts when source_file.is_package is True and parts[:-1] when False; climbing above source_file.top_package (keep < 1) emits zero edges and exactly one error diagnostic with id == 'import-unresolvable' per (stmt_line, stmt_col) statement formatted as '{source_file.path}:{item.stmt_line}: relative import climbs above top-level package \\'{source_file.top_package}\\'' while continuing to resolve remaining imports in the file and project",
+    "Every .py file under scanner/src/dogwatch/collector/ imports only sys.stdlib_module_names | {'dogwatch'} and respects the internal subpackage DAG, verified in scanner/tests/collector/test_resolver.py",
     "make lint-scanner, make test-scanner, and make test-fixtures exit with code 0"
   ]
 }
