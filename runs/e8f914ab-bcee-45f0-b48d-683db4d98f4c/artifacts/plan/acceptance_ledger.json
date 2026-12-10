@@ -44,13 +44,18 @@
         "make lint-scanner, make test-scanner, and make test-fixtures exit with code 0"
       ],
       "review_required": true,
-      "status": "pending",
+      "status": "passed",
       "last_verification": {
-        "passed": false,
-        "evidence": [],
-        "verified_at": null
+        "passed": true,
+        "evidence": [
+          "Accepted collector-discovery (commit 8b6e5e1): discover_packages and read_source_bytes in scanner/src/dogwatch/collector/discovery.py satisfy all five contract criteria and advance CD-7 AC-2 and AC-3 with thorough unit test coverage, strict typing/lint compliance, and sound symlink, FIFO, size-cap, and host-path isolation guarantees.",
+          "Inspected commit 8b6e5e1 (scanner/src/dogwatch/collector/discovery.py and scanner/tests/collector/test_discovery.py) directly on task branch bridgit/e8f914ab-bcee-45f0-b48d-683db4d98f4c/task/collector-discovery via git_inspect alongside collector/model.py, config.py, exclude.py, diagnostics.py, _validate.py, rules.py, and test_trust_boundary.py.",
+          "Adjudicated verification_disposition='inconclusive' via runtime verification_attempts[0] (uv run ruff check -> exit 0; uv run mypy -> exit 0 across 59 strict-typed files; uv run pytest -x --tb=short -> exit 0 with 672 passed covering both non-golden unit tests and golden fixture tests) plus direct code inspection of ruff formatting and contract compliance.",
+          "e8f914ab-bcee-45f0-b48d-683db4d98f4c/reviewer_decision.json"
+        ],
+        "verified_at": "2026-12-10T16:16:16.965033Z"
       },
-      "last_findings_fingerprint": null,
+      "last_findings_fingerprint": "none",
       "attempts_since_progress": 0,
       "blocked_criteria": []
     },
@@ -152,5 +157,5 @@
     }
   ],
   "created_at": "2026-12-10T15:43:47.935538Z",
-  "updated_at": "2026-12-10T15:56:13.468402Z"
+  "updated_at": "2026-12-10T16:16:16.965047Z"
 }

@@ -1,18 +1,18 @@
 {
-  "contract_id": "contract-0002",
+  "contract_id": "contract-0003",
   "selected_item_ids": [
-    "collector-discovery"
+    "collector-parser"
   ],
   "selected_task_ids": [
-    "collector-discovery"
+    "collector-parser"
   ],
   "review_required": true,
   "reason": "Continue implementation of the selected acceptance item until criteria pass.",
   "criteria": [
-    "discover_packages(cfg) in scanner/src/dogwatch/collector/discovery.py traverses only non-symlink directories within <config_dir>/<decl.root>/<decl.name> via sorted os.scandir calls receiving full str paths (never os.listdir or dir_fd basenames), indexing regular packages (__init__.py), implicit PEP 420 namespace packages (path=None, is_package=True, is_excluded=False), leaf .py modules, and single-segment non-identifier .py stems (0001_initial.py), while skipping symlinks, hidden names, __pycache__, site-packages, directories containing pyvenv.cfg, non-identifier subdirectory names, .pyi/.pyc/.pyo files, and multi-dot stems",
-    "Paths matched by cfg.exclusions via dogwatch.exclude.matches remain in LocalModuleIndex and DiscoveredModule with is_excluded=True and are omitted from returned SourceFile entries so excluded files are never opened",
-    "Package/module collision precedence indexes pkg.foo with is_package=True pointing to .../foo/__init__.py when both foo/__init__.py and foo.py exist (emitting SourceFile records for both non-excluded .py files), and retains is_package=False pointing to .../foo.py when foo.py coexists with namespace directory foo/ while still traversing foo/ for child modules",
-    "read_source_bytes(source_file) opens via os.open with os.O_RDONLY | os.O_NOFOLLOW | getattr(os, 'O_NONBLOCK', 0), validates stat.S_ISREG without blocking on FIFOs, enforces MAX_SOURCE_BYTES (10 MiB), closes the descriptor in finally, and returns Diagnostic(source='dogwatch', id=SOURCE_UNREADABLE, severity='error', message=...) with zero host-path leakage, verified in scanner/tests/collector/test_discovery.py",
+    "parse_static_imports(rel_path, raw_bytes) in scanner/src/dogwatch/collector/parser.py rejects UTF-16/UTF-32 BOMs and embedded \\x00 bytes up front, validates PEP 263 encoding cookies and codec decoding via tokenize.detect_encoding, and catches (SyntaxError, ValueError, UnicodeError, LookupError, RecursionError, MemoryError) around ast.parse(raw_bytes, filename=rel_path) to return Diagnostic(source='dogwatch', id=SOURCE_SYNTAX_INVALID, severity='error', message=...) with zero host-path leakage",
+    "AST traversal extracts RawImportItem records in lexical encounter order across Module, FunctionDef, AsyncFunctionDef, ClassDef, If, For, AsyncFor, While, With, AsyncWith, Try, TryStar, and Match, recording 1-indexed line = alias.lineno, column = alias.col_offset + 1, stmt_line = node.lineno, stmt_col = node.col_offset + 1, and canonical alias.name (ignoring alias.asname)",
+    "type_checking is True if and only if inside If.body of a positive guard resolving through active lexical bindings to typing.TYPE_CHECKING or typing_extensions.TYPE_CHECKING (including module/symbol aliases and from typing import *), and False in orelse (elif/else), negated not guards, compound and/or guards, if False:, unimported TYPE_CHECKING, or locally shadowed bindings",
+    "Unit tests in scanner/tests/collector/test_parser.py confirm zero RawImportItem records and zero diagnostics are emitted for __import__, importlib.import_module, exec, eval, __all__, and string literals, and top-level raise RuntimeError(...) source bytes are never executed",
     "make lint-scanner, make test-scanner, and make test-fixtures exit with code 0"
   ]
 }
