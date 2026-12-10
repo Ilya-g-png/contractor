@@ -1,0 +1,38 @@
+{
+  "task_id": "collector-fixture-matrix",
+  "status": "queued",
+  "attempt": 1,
+  "version": 1,
+  "claim_run_id": null,
+  "claim_expires_at": null,
+  "provider": "proxy",
+  "task_kind": "software_engineering",
+  "title": "Build deterministic Python import-resolution fixture matrix and cross-variant golden harness",
+  "depends_on": [
+    "collector-resolver"
+  ],
+  "review_required": true,
+  "review_completed": false,
+  "requested_write_scopes": [
+    "scanner",
+    "scanner/tests/collector",
+    "scanner/tests/collector/fixtures"
+  ],
+  "followup_for": null,
+  "deliverable_name": "scanner/tests/collector/test_fixture_matrix.py",
+  "summary": null,
+  "error": null,
+  "result_path": null,
+  "final_markdown_path": null,
+  "git_branch": null,
+  "git_base_branch": null,
+  "git_base_commit": null,
+  "git_head_commit": null,
+  "integration_status": null,
+  "integrated_head": null,
+  "hard_block_request": null,
+  "verification_disposition": null,
+  "operator_blocked_criteria": [],
+  "write_scope_enforcement": null,
+  "conversation_path": null
+}

@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "goal": "CD-7: Collect and resolve direct Python import edges\n\nBuild the V1 static-import collector for configured Python packages. It must discover local modules, parse source safely, resolve absolute and relative import forms, and preserve source location evidence for a later policy evaluation.\n\nh2. Acceptance criteria\n\n* The collector resolves absolute imports, relative imports, aliases, from-package-import-submodule forms, and function-local imports.\n* A local module index prevents a submodule import from bypassing a fine-grained boundary rule.\n* Unreadable or syntactically invalid Python files emit diagnostics rather than crashing the scan.\n* Dynamic imports are not guessed at and are documented as unsupported; static TYPE_CHECKING imports are scanned.\n* Fixtures cover every supported resolution form with deterministic file and line output.",
+  "active_step": null,
+  "step_started_at": null,
+  "step_timeout_seconds": null,
+  "research_calls_used": 0,
+  "context_scout_calls_used": 0,
+  "last_error": null,
+  "summary": "Developer task plan: {"
+}

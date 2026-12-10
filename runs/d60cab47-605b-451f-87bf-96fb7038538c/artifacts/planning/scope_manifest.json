@@ -1,0 +1,42 @@
+{
+  "classified_domains": [],
+  "domain_confidence": {},
+  "complexity": "standard",
+  "project_mode": "existing-project",
+  "bundle_id": "web-development",
+  "bundle_rationale": "Scope classification failed \u2014 using maximum-scope fallback.",
+  "preset_id": "ambiguous-fallback",
+  "specialist_sequence": [
+    "planner_v1",
+    "decomposer_v1",
+    "developer_v1",
+    "reviewer_v1"
+  ],
+  "skipped_specialists": [
+    "researcher_v1",
+    "architect_v1",
+    "designer_v1"
+  ],
+  "needs_hitl_confirmation": true,
+  "mutations": [],
+  "work_kind": null,
+  "work_kind_confidence": null,
+  "needs": [],
+  "roster_decided": true,
+  "dropped": [
+    {
+      "profile": "researcher_v1",
+      "evidence": "Ticket CD-7 asks to build the V1 Python static-import collector in code rather than produce a research paper, and prior CD-3 ADR (.am/reports/7ee72c98-20e3-41ff-9321-386775b7a72e-research-paper.md \u00a72.2, \u00a72.4, \u00a72.6, \u00a72.7) already specifies package discovery, local module R/Q resolution, PEP 328 relative imports, TYPE_CHECKING guards, and exclusions."
+    },
+    {
+      "profile": "architect_v1",
+      "evidence": "Work is confined to internal modules, docs, and fixtures within the existing scanner package (scanner/src/dogwatch/, consuming existing DogwatchConfig in config.py and Diagnostic in diagnostics.py) with no new service, data store, or cross-component contract changes across api/ or web/."
+    },
+    {
+      "profile": "designer_v1",
+      "evidence": "No acceptance criterion (AC-1 through AC-5) or objective requirement asks for screens, UI flows, or visual changes in web/; all deliverables are Python static-import collection, diagnostics, documentation, and deterministic test fixtures."
+    }
+  ],
+  "classifier_model": "unknown",
+  "classifier_latency_ms": 0
+}

@@ -1,0 +1,60 @@
+{
+  "request": {
+    "draft_spec_path": "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7/runs/d60cab47-605b-451f-87bf-96fb7038538c/artifacts/planning/draft_spec.md",
+    "assistant_message": "Before freezing the CD-7 specification for the Python static-import collector, please clarify three scope and contract decisions covering CLI integration in `dogwatch check`, public collection diagnostic IDs, and line/column coordinates on multi-item imports.",
+    "questions": [
+      {
+        "id": "q-cli-scan-integration",
+        "question": "Should `dogwatch check` (`dogwatch.cli.scan`) invoke the Python static-import collector in CD-7, or leave the CLI scan seam stubbed until policy evaluation lands?",
+        "options": [
+          "Wire the collector into dogwatch.cli.scan now in CD-7: emit collection diagnostics in the JSON report and stderr (yielding status 'inconclusive' and exit code 2 on collection errors), return empty Python findings until policy evaluation lands, and update CD-6's pre-collector no-file-open assertions in test_trust_boundary.py and test_cli.py to enforce package-scoped read-only isolation.",
+          "Keep dogwatch.cli.scan as a no-op stub in CD-7: expose the collector as an internal scanner subsystem verified by unit and fixture tests, deferring CLI wiring and test_trust_boundary.py updates to the policy-evaluation ticket."
+        ],
+        "custom_label": null,
+        "rationale": "Determines whether AC-3 collection diagnostics are surfaced through the public `dogwatch check` CLI in CD-7 and whether CD-6's placeholder no-file-open assertions in `scanner/tests/test_trust_boundary.py` transition now or in the next ticket."
+      },
+      {
+        "id": "q-collection-diagnostic-ids",
+        "question": "Which diagnostic IDs (`source=\"dogwatch\"`, `severity=\"error\"`) should collection emit for unreadable files/directories and out-of-bounds relative imports alongside the existing `source-syntax-invalid` constant?",
+        "options": [
+          "Emit three distinct IDs (source='dogwatch', severity='error'): 'source-syntax-invalid' for syntax/encoding/null-byte/recursion parse errors, 'source-unreadable' for OS/permission/non-regular/oversize read errors, and 'import-unresolvable' for relative imports climbing above a declared top-level package (per CD-3 §2.4).",
+          "Emit 'source-syntax-invalid' for parse errors and 'source-unreadable' for read errors, and defer 'import-unresolvable' diagnostics on out-of-bounds relative imports to policy evaluation.",
+          "Reuse 'source-syntax-invalid' for all unreadable and unparseable Python source files, and emit 'import-unresolvable' for relative imports climbing above a declared top-level package."
+        ],
+        "custom_label": null,
+        "rationale": "Diagnostic IDs are part of the public `report-0.3.schema.json` contract and `dogwatch:<id>: <message>` stderr output, and `diagnostics.py` currently defines only `source-syntax-invalid` while CD-3 §2.12 names `import-unresolvable` without an unreadable-file ID."
+      },
+      {
+        "id": "q-import-edge-location",
+        "question": "For multi-item or parenthesized multiline imports (such as `import a, b` or `from pkg import (\\n    sub_a,\\n    sub_b as b,\\n)`), which 1-indexed `line` and `column` coordinates must each `ImportEdge` record?",
+        "options": [
+          "Record the 1-indexed line and column of each individual imported item (the AST alias token, e.g., `sub_b` on its own line in a parenthesized `from pkg import (...)` block).",
+          "Record the 1-indexed line and column of the enclosing `import` or `from ... import` statement keyword (matching statement-level line reporting in grimp/import-linter)."
+        ],
+        "custom_label": null,
+        "rationale": "AC-5 requires deterministic file and line output across all supported import forms, and downstream `Finding.locator` coordinates inherit `line` and `column` directly from `ImportEdge`."
+      }
+    ]
+  },
+  "answers": [
+    {
+      "question_id": "q-cli-scan-integration",
+      "selected_option": "Wire the collector into dogwatch.cli.scan now in CD-7: emit collection diagnostics in the JSON report and stderr (yielding status 'inconclusive' and exit code 2 on collection errors), return empty Python findings until policy evaluation lands, and update CD-6's pre-collector no-file-open assertions in test_trust_boundary.py and test_cli.py to enforce package-scoped read-only isolation.",
+      "custom_answer": null,
+      "responder": "autonomous_llm"
+    },
+    {
+      "question_id": "q-collection-diagnostic-ids",
+      "selected_option": "Emit three distinct IDs (source='dogwatch', severity='error'): 'source-syntax-invalid' for syntax/encoding/null-byte/recursion parse errors, 'source-unreadable' for OS/permission/non-regular/oversize read errors, and 'import-unresolvable' for relative imports climbing above a declared top-level package (per CD-3 §2.4).",
+      "custom_answer": null,
+      "responder": "autonomous_llm"
+    },
+    {
+      "question_id": "q-import-edge-location",
+      "selected_option": "Record the 1-indexed line and column of each individual imported item (the AST alias token, e.g., `sub_b` on its own line in a parenthesized `from pkg import (...)` block).",
+      "custom_answer": null,
+      "responder": "autonomous_llm"
+    }
+  ],
+  "completed_at": "2026-12-10T14:32:00+02:00"
+}

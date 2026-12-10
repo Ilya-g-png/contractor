@@ -1,0 +1,38 @@
+{
+  "task_id": "collector-resolver",
+  "status": "queued",
+  "attempt": 1,
+  "version": 1,
+  "claim_run_id": null,
+  "claim_expires_at": null,
+  "provider": "proxy",
+  "task_kind": "software_engineering",
+  "title": "Implement PEP 328 / LocalModuleIndex import resolver and public collection coordinator",
+  "depends_on": [
+    "collector-discovery",
+    "collector-parser"
+  ],
+  "review_required": true,
+  "review_completed": false,
+  "requested_write_scopes": [
+    "scanner/src/dogwatch/collector",
+    "scanner/tests/collector"
+  ],
+  "followup_for": null,
+  "deliverable_name": "scanner/src/dogwatch/collector/resolver.py",
+  "summary": null,
+  "error": null,
+  "result_path": null,
+  "final_markdown_path": null,
+  "git_branch": null,
+  "git_base_branch": null,
+  "git_base_commit": null,
+  "git_head_commit": null,
+  "integration_status": null,
+  "integrated_head": null,
+  "hard_block_request": null,
+  "verification_disposition": null,
+  "operator_blocked_criteria": [],
+  "write_scope_enforcement": null,
+  "conversation_path": null
+}

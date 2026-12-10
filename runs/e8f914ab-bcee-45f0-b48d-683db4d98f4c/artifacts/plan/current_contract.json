@@ -1,0 +1,18 @@
+{
+  "contract_id": "contract-0001",
+  "selected_item_ids": [
+    "collector-model-and-diagnostics"
+  ],
+  "selected_task_ids": [
+    "collector-model-and-diagnostics"
+  ],
+  "review_required": true,
+  "reason": "Continue implementation of the selected acceptance item until criteria pass.",
+  "criteria": [
+    "SOURCE_SYNTAX_INVALID, SOURCE_UNREADABLE, and IMPORT_UNRESOLVABLE are exported from scanner/src/dogwatch/diagnostics.py with exact values 'source-syntax-invalid', 'source-unreadable', and 'import-unresolvable', with zero dogwatch.* imports in diagnostics.py verified by scanner/tests/test_diagnostics.py and scanner/tests/test_module_structure.py",
+    "DiscoveredModule, LocalModuleIndex, ImportEdge, and CollectionResult in scanner/src/dogwatch/collector/model.py (re-exported from scanner/src/dogwatch/collector/__init__.py) are frozen dataclasses raising dataclasses.FrozenInstanceError on attribute mutation and pass mypy --strict",
+    "LocalModuleIndex supports O(1) membership checks ('in' returning False without raising for non-str values), len(), bool(), and list(index) in strictly ascending lexicographical order independent of PYTHONHASHSEED, verified in scanner/tests/collector/test_model.py",
+    "Canonical sort helpers in scanner/src/dogwatch/collector/model.py deterministically order DiscoveredModule by module_name and ImportEdge by (path, line, column, source_module, target_module, qualified_name, type_checking)",
+    "make lint-scanner, make test-scanner, and make test-fixtures exit with code 0"
+  ]
+}

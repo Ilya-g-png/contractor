@@ -1,0 +1,59 @@
+{
+  "classified_domains": [],
+  "domain_confidence": {},
+  "complexity": "standard",
+  "project_mode": "existing-project",
+  "bundle_id": "web-development",
+  "bundle_rationale": "Production-grade web system: frontend, backend, and operational\nconcerns (CI/CD, infrastructure-as-code, observability, rollout\nstrategy, secrets management) are all in scope. Use for net-new\nproducts with deploy-on-day-one expectations or for production-\nhardening existing apps. This is the maximal web bundle \u2014 every\nplanning specialist is justified by content from at least one\ncomposed pack.",
+  "preset_id": "existing-web-development-heavy",
+  "specialist_sequence": [
+    "planner_v1",
+    "architect_v1",
+    "decomposer_v1",
+    "developer_v1",
+    "reviewer_v1"
+  ],
+  "skipped_specialists": [
+    "researcher_v1",
+    "designer_v1"
+  ],
+  "needs_hitl_confirmation": false,
+  "mutations": [],
+  "work_kind": "implementation",
+  "work_kind_confidence": 0.95,
+  "needs": [
+    {
+      "profile": "planner_v1",
+      "evidence": "the objective asks to build the V1 static-import collector and has no existing frozen specification"
+    },
+    {
+      "profile": "architect_v1",
+      "evidence": "the objective adds the static-import collector component and defines the import-edge and source-location contract for later policy evaluation"
+    },
+    {
+      "profile": "decomposer_v1",
+      "evidence": "implementation work requires a task breakdown before developer_v1 executes"
+    },
+    {
+      "profile": "developer_v1",
+      "evidence": "the objective asks to implement the Python static-import collector, diagnostics, and test fixtures"
+    },
+    {
+      "profile": "reviewer_v1",
+      "evidence": "developer_v1 code changes require review against the acceptance criteria"
+    }
+  ],
+  "roster_decided": true,
+  "dropped": [
+    {
+      "profile": "researcher_v1",
+      "evidence": "CD-7 requests implementation of the Python static-import collector, and prior ADR .am/reports/7ee72c98-20e3-41ff-9321-386775b7a72e-research-paper.md (\u00a7\u00a72.2, 2.4, 2.6, 2.7) already resolves package discovery, R/Q module-index resolution, PEP 328 relative imports, TYPE_CHECKING guards, and unsupported dynamic imports."
+    },
+    {
+      "profile": "designer_v1",
+      "evidence": "CD-7 AC-1 through AC-5 cover Python AST static-import collection, scanner diagnostics, documentation, and fixtures in scanner/ with no screens, UI flows, or web/ changes."
+    }
+  ],
+  "classifier_model": "gemini-4-carbon",
+  "classifier_latency_ms": 247515
+}

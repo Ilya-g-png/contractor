@@ -1,0 +1,208 @@
+{
+  "plan_id": "cd-7",
+  "tasks": [
+    {
+      "task_id": "collector-model-and-diagnostics",
+      "title": "Register collection diagnostic IDs and implement immutable collector domain models",
+      "provider": "proxy",
+      "task_kind": "software_engineering",
+      "input_reports": [
+        ".am/reports/7ee72c98-20e3-41ff-9321-386775b7a72e-research-paper.md"
+      ],
+      "deliverable_name": "scanner/src/dogwatch/collector/model.py",
+      "success_criteria": [
+        "SOURCE_SYNTAX_INVALID, SOURCE_UNREADABLE, and IMPORT_UNRESOLVABLE are exported from scanner/src/dogwatch/diagnostics.py with exact values 'source-syntax-invalid', 'source-unreadable', and 'import-unresolvable', with zero dogwatch.* imports in diagnostics.py verified by scanner/tests/test_diagnostics.py and scanner/tests/test_module_structure.py",
+        "DiscoveredModule, LocalModuleIndex, ImportEdge, and CollectionResult in scanner/src/dogwatch/collector/model.py (re-exported from scanner/src/dogwatch/collector/__init__.py) are frozen dataclasses raising dataclasses.FrozenInstanceError on attribute mutation and pass mypy --strict",
+        "LocalModuleIndex supports O(1) membership checks ('in' returning False without raising for non-str values), len(), bool(), and list(index) in strictly ascending lexicographical order independent of PYTHONHASHSEED, verified in scanner/tests/collector/test_model.py",
+        "Canonical sort helpers in scanner/src/dogwatch/collector/model.py deterministically order DiscoveredModule by module_name and ImportEdge by (path, line, column, source_module, target_module, qualified_name, type_checking)",
+        "make lint-scanner, make test-scanner, and make test-fixtures exit with code 0"
+      ],
+      "stop_conditions": [
+        "Lint, strict mypy type-checking, or pytest failures in make lint-scanner, make test-scanner, or make test-fixtures remain unresolved after 3 fix attempts",
+        "Satisfying the task requires modifying files outside declared requested_write_scopes"
+      ],
+      "depends_on": [],
+      "review_required": true,
+      "work_group_id": null,
+      "execution_profile": "development",
+      "board_task_id": null,
+      "requested_write_scopes": [
+        "scanner/src/dogwatch",
+        "scanner/src/dogwatch/collector",
+        "scanner/tests",
+        "scanner/tests/collector"
+      ]
+    },
+    {
+      "task_id": "collector-discovery",
+      "title": "Implement package filesystem discovery, local module indexing, and bounded source reading",
+      "provider": "proxy",
+      "task_kind": "software_engineering",
+      "input_reports": [
+        ".am/reports/7ee72c98-20e3-41ff-9321-386775b7a72e-research-paper.md",
+        ".am/reports/9c37b285-b35d-4dc2-be1c-2347272422e0-research-paper.md"
+      ],
+      "deliverable_name": "scanner/src/dogwatch/collector/discovery.py",
+      "success_criteria": [
+        "discover_packages(cfg) in scanner/src/dogwatch/collector/discovery.py traverses only non-symlink directories within <config_dir>/<decl.root>/<decl.name> via sorted os.scandir calls receiving full str paths (never os.listdir or dir_fd basenames), indexing regular packages (__init__.py), implicit PEP 420 namespace packages (path=None, is_package=True, is_excluded=False), leaf .py modules, and single-segment non-identifier .py stems (0001_initial.py), while skipping symlinks, hidden names, __pycache__, site-packages, directories containing pyvenv.cfg, non-identifier subdirectory names, .pyi/.pyc/.pyo files, and multi-dot stems",
+        "Paths matched by cfg.exclusions via dogwatch.exclude.matches remain in LocalModuleIndex and DiscoveredModule with is_excluded=True and are omitted from returned SourceFile entries so excluded files are never opened",
+        "Package/module collision precedence indexes pkg.foo with is_package=True pointing to .../foo/__init__.py when both foo/__init__.py and foo.py exist (emitting SourceFile records for both non-excluded .py files), and retains is_package=False pointing to .../foo.py when foo.py coexists with namespace directory foo/ while still traversing foo/ for child modules",
+        "read_source_bytes(source_file) opens via os.open with os.O_RDONLY | os.O_NOFOLLOW | getattr(os, 'O_NONBLOCK', 0), validates stat.S_ISREG without blocking on FIFOs, enforces MAX_SOURCE_BYTES (10 MiB), closes the descriptor in finally, and returns Diagnostic(source='dogwatch', id=SOURCE_UNREADABLE, severity='error', message=...) with zero host-path leakage, verified in scanner/tests/collector/test_discovery.py",
+        "make lint-scanner, make test-scanner, and make test-fixtures exit with code 0"
+      ],
+      "stop_conditions": [
+        "Upstream deliverables from collector-model-and-diagnostics (scanner/src/dogwatch/collector/model.py or SOURCE_UNREADABLE in scanner/src/dogwatch/diagnostics.py) are missing or incompatible",
+        "Lint, strict mypy type-checking, or pytest failures in make lint-scanner, make test-scanner, or make test-fixtures remain unresolved after 3 fix attempts",
+        "Satisfying the task requires modifying files outside declared requested_write_scopes or touching scanner/src/dogwatch/collector/__init__.py"
+      ],
+      "depends_on": [
+        "collector-model-and-diagnostics"
+      ],
+      "review_required": true,
+      "work_group_id": null,
+      "execution_profile": "development",
+      "board_task_id": null,
+      "requested_write_scopes": [
+        "scanner/src/dogwatch/collector",
+        "scanner/tests/collector"
+      ]
+    },
+    {
+      "task_id": "collector-parser",
+      "title": "Implement safe static Python source parser and lexically scoped AST import extractor",
+      "provider": "proxy",
+      "task_kind": "software_engineering",
+      "input_reports": [
+        ".am/reports/7ee72c98-20e3-41ff-9321-386775b7a72e-research-paper.md",
+        ".am/reports/9c37b285-b35d-4dc2-be1c-2347272422e0-research-paper.md"
+      ],
+      "deliverable_name": "scanner/src/dogwatch/collector/parser.py",
+      "success_criteria": [
+        "parse_static_imports(rel_path, raw_bytes) in scanner/src/dogwatch/collector/parser.py rejects UTF-16/UTF-32 BOMs and embedded \\x00 bytes up front, validates PEP 263 encoding cookies and codec decoding via tokenize.detect_encoding, and catches (SyntaxError, ValueError, UnicodeError, LookupError, RecursionError, MemoryError) around ast.parse(raw_bytes, filename=rel_path) to return Diagnostic(source='dogwatch', id=SOURCE_SYNTAX_INVALID, severity='error', message=...) with zero host-path leakage",
+        "AST traversal extracts RawImportItem records in lexical encounter order across Module, FunctionDef, AsyncFunctionDef, ClassDef, If, For, AsyncFor, While, With, AsyncWith, Try, TryStar, and Match, recording 1-indexed line = alias.lineno, column = alias.col_offset + 1, stmt_line = node.lineno, stmt_col = node.col_offset + 1, and canonical alias.name (ignoring alias.asname)",
+        "type_checking is True if and only if inside If.body of a positive guard resolving through active lexical bindings to typing.TYPE_CHECKING or typing_extensions.TYPE_CHECKING (including module/symbol aliases and from typing import *), and False in orelse (elif/else), negated not guards, compound and/or guards, if False:, unimported TYPE_CHECKING, or locally shadowed bindings",
+        "Unit tests in scanner/tests/collector/test_parser.py confirm zero RawImportItem records and zero diagnostics are emitted for __import__, importlib.import_module, exec, eval, __all__, and string literals, and top-level raise RuntimeError(...) source bytes are never executed",
+        "make lint-scanner, make test-scanner, and make test-fixtures exit with code 0"
+      ],
+      "stop_conditions": [
+        "Upstream collector subpackage scaffold from collector-model-and-diagnostics is missing from workspace",
+        "Lint, strict mypy type-checking, or pytest failures in make lint-scanner, make test-scanner, or make test-fixtures remain unresolved after 3 fix attempts",
+        "Satisfying the task requires modifying files outside declared requested_write_scopes or touching scanner/src/dogwatch/collector/__init__.py"
+      ],
+      "depends_on": [
+        "collector-model-and-diagnostics"
+      ],
+      "review_required": true,
+      "work_group_id": null,
+      "execution_profile": "development",
+      "board_task_id": null,
+      "requested_write_scopes": [
+        "scanner/src/dogwatch/collector",
+        "scanner/tests/collector"
+      ]
+    },
+    {
+      "task_id": "collector-resolver",
+      "title": "Implement PEP 328 / LocalModuleIndex import resolver and public collection coordinator",
+      "provider": "proxy",
+      "task_kind": "software_engineering",
+      "input_reports": [
+        ".am/reports/7ee72c98-20e3-41ff-9321-386775b7a72e-research-paper.md"
+      ],
+      "deliverable_name": "scanner/src/dogwatch/collector/resolver.py",
+      "success_criteria": [
+        "collect_python_imports(cfg) in scanner/src/dogwatch/collector/resolver.py (re-exported in scanner/src/dogwatch/collector/__init__.py with __all__ = ['CollectionResult', 'DiscoveredModule', 'ImportEdge', 'LocalModuleIndex', 'collect_python_imports']) completes discover_packages(cfg) across all declared cfg.packages before resolving imports in any file, returning CollectionResult with canonically sorted modules, edges, and sort_diagnostics-ordered diagnostics",
+        "resolve_file_imports(source_file, items, module_index) resolves direct import items to target_module == qualified_name == item.imported_name, skips from __future__ import ... with zero edges and zero diagnostics, resolves from <base> import * to target_module == qualified_name == base, and disambiguates from <base> import <name> to target_module == qualified_name == f'{base}.{name}' when f'{base}.{name}' in module_index (including excluded local submodules and implicit namespace packages) versus (target_module=base, qualified_name=f'{base}.{name}') otherwise",
+        "Relative from imports (level >= 1) anchor at parts when source_file.is_package is True and parts[:-1] when False; climbing above source_file.top_package (keep < 1) emits zero edges and exactly one error diagnostic with id == 'import-unresolvable' per (stmt_line, stmt_col) statement formatted as '{source_file.path}:{item.stmt_line}: relative import climbs above top-level package \\'{source_file.top_package}\\'' while continuing to resolve remaining imports in the file and project",
+        "Every .py file under scanner/src/dogwatch/collector/ imports only sys.stdlib_module_names | {'dogwatch'} and respects the internal subpackage DAG, verified in scanner/tests/collector/test_resolver.py",
+        "make lint-scanner, make test-scanner, and make test-fixtures exit with code 0"
+      ],
+      "stop_conditions": [
+        "Upstream deliverables scanner/src/dogwatch/collector/discovery.py or scanner/src/dogwatch/collector/parser.py are missing or incompatible with expected call signatures",
+        "Lint, strict mypy type-checking, or pytest failures in make lint-scanner, make test-scanner, or make test-fixtures remain unresolved after 3 fix attempts",
+        "Satisfying the task requires modifying files outside declared requested_write_scopes"
+      ],
+      "depends_on": [
+        "collector-discovery",
+        "collector-parser"
+      ],
+      "review_required": true,
+      "work_group_id": null,
+      "execution_profile": "development",
+      "board_task_id": null,
+      "requested_write_scopes": [
+        "scanner/src/dogwatch/collector",
+        "scanner/tests/collector"
+      ]
+    },
+    {
+      "task_id": "cli-scan-and-isolation",
+      "title": "Wire collector into CLI scan seam, update package-scoped isolation tests, and document V1 Python guarantees",
+      "provider": "proxy",
+      "task_kind": "software_engineering",
+      "input_reports": [
+        ".am/reports/7ee72c98-20e3-41ff-9321-386775b7a72e-research-paper.md",
+        ".am/reports/9c37b285-b35d-4dc2-be1c-2347272422e0-research-paper.md"
+      ],
+      "deliverable_name": "scanner/src/dogwatch/cli.py",
+      "success_criteria": [
+        "scan(cfg: DogwatchConfig) -> tuple[tuple[Finding, ...], tuple[Diagnostic, ...]] in scanner/src/dogwatch/cli.py calls collect_python_imports(cfg) and returns ((), result.diagnostics), preserving its exact signature and surfacing collection error diagnostics through dogwatch check with schema-valid 0.3 report status == 'inconclusive', findings == [], canonically sorted diagnostics, mirrored stderr lines, and exit code 2 in scanner/tests/test_cli.py",
+        "scanner/tests/test_trust_boundary.py verifies package-scoped read-only isolation on minimal, full-surface, symlinks, and out-of-package files (os.scandir strictly under declared <root>/<name>, zero os.listdir calls, read-only opens strictly on non-excluded .py files under <root>/<name>, zero opens on excluded src/bookshop/legacy/** files, zero symlink traversals/opens, zero imported user modules in sys.modules, and zero network connections)",
+        "README.md documents V1 Python static-import scanner guarantees, explicitly stating that static TYPE_CHECKING imports are scanned and that dynamic imports and runtime module loading (importlib.import_module, __import__, exec/eval, plugin/entry-point loaders, sys.modules/sys.path mutation, .pyi stubs, and imports inside excluded or out-of-package files) are unsupported outside the V1 guarantee, verified by automated assertions in scanner/tests/test_cli.py",
+        "Peak child RSS in scanner/tests/test_resources.py stays <= 200 MB and fixtures/minimal/expected-report.json and fixtures/full-surface/expected-report.json remain byte-for-byte unchanged",
+        "make lint-scanner, make test-scanner, and make test-fixtures exit with code 0"
+      ],
+      "stop_conditions": [
+        "Upstream collect_python_imports export from collector-resolver is missing from scanner/src/dogwatch/collector/__init__.py",
+        "Repo-root golden files under fixtures/ are modified or diverge from expected byte-exact output",
+        "Lint, strict mypy type-checking, or pytest failures in make lint-scanner, make test-scanner, or make test-fixtures remain unresolved after 3 fix attempts"
+      ],
+      "depends_on": [
+        "collector-resolver"
+      ],
+      "review_required": true,
+      "work_group_id": null,
+      "execution_profile": "development",
+      "board_task_id": null,
+      "requested_write_scopes": [
+        "scanner/src/dogwatch",
+        "scanner/tests",
+        "."
+      ]
+    },
+    {
+      "task_id": "collector-fixture-matrix",
+      "title": "Build deterministic Python import-resolution fixture matrix and cross-variant golden harness",
+      "provider": "proxy",
+      "task_kind": "software_engineering",
+      "input_reports": [
+        ".am/reports/7ee72c98-20e3-41ff-9321-386775b7a72e-research-paper.md"
+      ],
+      "deliverable_name": "scanner/tests/collector/test_fixture_matrix.py",
+      "success_criteria": [
+        "scanner/pyproject.toml configures tool-only exclusions for tests/collector/fixtures ([tool.ruff] extend-exclude, [tool.mypy] exclude, and [tool.pytest.ini_options] norecursedirs) while keeping [project] dependencies == ['pyyaml==6.0.3'] unchanged so scanner/tests/test_isolation.py passes",
+        "Static .py fixture trees and scanner/tests/collector/fixtures/README.md under scanner/tests/collector/fixtures/ cover every supported V1 resolution form (top-level absolute module/submodule imports, multi-item and parenthesized multiline imports, single-dot and multi-dot relative imports across regular modules, __init__.py, and implicit namespace subpackages, as aliases, from <package> import <submodule> vs. <attribute> disambiguation including excluded broken local submodules and external symbols, wildcard * imports, from __future__ imports, nested lexical scopes, positive vs. negative/compound/else TYPE_CHECKING blocks, duplicate target imports, dynamic-import non-guessing, and import-unresolvable / source-syntax-invalid diagnostics) with pinned expected (source_module, target_module, qualified_name, path, line, column, type_checking) JSON outputs",
+        "scanner/tests/collector/test_fixture_matrix.py passes both unmarked in-process verification (make test-scanner) and @pytest.mark.golden subprocess sweeps (make test-fixtures) across all 5 (TZ, LC_ALL, LANG, HOME, PYTHONHASHSEED, cwd) environment variants from scanner/tests/golden/harness.py, asserting byte-identical CollectionResult serialization, zero fixture file mutations, and zero host-path leaks",
+        "Repo-root golden files under fixtures/ remain byte-for-byte unchanged",
+        "make lint-scanner, make test-scanner, and make test-fixtures exit with code 0"
+      ],
+      "stop_conditions": [
+        "Upstream collect_python_imports and collector domain types from collector-resolver are missing from scanner/src/dogwatch/collector/__init__.py",
+        "Tool exclusion changes in scanner/pyproject.toml alter [project] dependencies or invalidate scanner/uv.lock",
+        "Lint, strict mypy type-checking, or pytest failures in make lint-scanner, make test-scanner, or make test-fixtures remain unresolved after 3 fix attempts"
+      ],
+      "depends_on": [
+        "collector-resolver"
+      ],
+      "review_required": true,
+      "work_group_id": null,
+      "execution_profile": "development",
+      "board_task_id": null,
+      "requested_write_scopes": [
+        "scanner",
+        "scanner/tests/collector",
+        "scanner/tests/collector/fixtures"
+      ]
+    }
+  ]
+}

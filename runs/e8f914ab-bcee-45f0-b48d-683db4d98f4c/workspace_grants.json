@@ -1,0 +1,37 @@
+[
+  {
+    "runtime_agent_id": "sdk-developer:0ffe631b-8e3c-4ed2-9c49-4cecc7a58c8f",
+    "run_id": "e8f914ab-bcee-45f0-b48d-683db4d98f4c",
+    "role": "developer",
+    "read_roots": [
+      "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7/runs/e8f914ab-bcee-45f0-b48d-683db4d98f4c/worktrees/bridgit/e8f914ab-bcee-45f0-b48d-683db4d98f4c/task/collector-model-and-diagnostics",
+      "/Users/iliaglushkov/Documents/sandbox/contractor",
+      "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7/runs/e8f914ab-bcee-45f0-b48d-683db4d98f4c",
+      "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7/runs/e8f914ab-bcee-45f0-b48d-683db4d98f4c/artifacts",
+      "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7/runs/e8f914ab-bcee-45f0-b48d-683db4d98f4c/logs",
+      "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7"
+    ],
+    "write_roots": [
+      "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7/runs/e8f914ab-bcee-45f0-b48d-683db4d98f4c/worktrees/bridgit/e8f914ab-bcee-45f0-b48d-683db4d98f4c/task/collector-model-and-diagnostics"
+    ],
+    "scope_label": "collector-model-and-diagnostics",
+    "parent_agent_id": null,
+    "active": false
+  },
+  {
+    "runtime_agent_id": "developer-verify:sdk-developer-0ffe631b-8e3c-4ed2-9c49-4cecc7a58c8f",
+    "run_id": "e8f914ab-bcee-45f0-b48d-683db4d98f4c",
+    "role": "reviewer",
+    "read_roots": [
+      "/Users/iliaglushkov/Documents/sandbox/contractor",
+      "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7/runs/e8f914ab-bcee-45f0-b48d-683db4d98f4c",
+      "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7/runs/e8f914ab-bcee-45f0-b48d-683db4d98f4c/artifacts",
+      "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7/runs/e8f914ab-bcee-45f0-b48d-683db4d98f4c/logs",
+      "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7"
+    ],
+    "write_roots": [],
+    "scope_label": null,
+    "parent_agent_id": "sdk-developer:0ffe631b-8e3c-4ed2-9c49-4cecc7a58c8f",
+    "active": false
+  }
+]

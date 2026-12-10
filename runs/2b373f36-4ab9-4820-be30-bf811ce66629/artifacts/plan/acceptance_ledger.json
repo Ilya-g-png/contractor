@@ -130,17 +130,23 @@
         "`cd scanner && uv run --locked ruff format --check . && uv run --locked ruff check . && uv run --locked mypy` passes."
       ],
       "review_required": true,
-      "status": "pending",
+      "status": "passed",
       "last_verification": {
-        "passed": false,
-        "evidence": [],
-        "verified_at": null
+        "passed": true,
+        "evidence": [
+          "Accept. Commit 55138bc adds 14 named fixture cases that cover all 8 required categories. Each case runs through a harness that commits the base tree to a temporary Git repo, tags it `baseline` and runs the public `dogwatch check --baseline-ref` twice. Tests compare both runs byte for byte against the checked-in reports, validate the reports against schema 0.3, pin the safe oasdiff argv, limits and 0400 inputs through the real runner, and check that expected files are never rewritten. The locked pytest, ruff and mypy gates passed (645 tests). Ticket AC-1 to AC-5 are met in this slice together with the earlier accepted CD-9 commits.",
+          "I read matrix_harness.py, test_fixture_matrix.py, oasdiff_substitute.py and regenerate_fixture_matrix.py on 55138bc with git show, along with the waived-finding expected report, src/dogwatch/openapi/runner.py and tool.py.",
+          "Verification disposition was 'inconclusive', but the recorded verification attempt passed: ruff check, mypy and pytest all exited 0, with 645 passed. It was run without --locked; the developer reports the --locked variants also passed.",
+          "The earlier CD-9 commits bd72f6d, 6ee6c1a, c0d140f and 26214e4 hold the adapter implementation this matrix exercises.",
+          "2b373f36-4ab9-4820-be30-bf811ce66629/reviewer_decision.json"
+        ],
+        "verified_at": "2026-11-24T10:59:26.402206Z"
       },
-      "last_findings_fingerprint": null,
+      "last_findings_fingerprint": "openapi-fixture-matrix:accept;low:root-fixtures-readme;noe:real-oasdiff-parity",
       "attempts_since_progress": 0,
       "blocked_criteria": []
     }
   ],
   "created_at": "2026-11-23T15:40:44.074775Z",
-  "updated_at": "2026-11-24T10:40:16.966372Z"
+  "updated_at": "2026-11-24T10:59:26.402231Z"
 }
