@@ -1,10 +1,10 @@
 [
   {
-    "runtime_agent_id": "sdk-developer:fb05eb40-7f16-4302-9717-3a03d486a168",
+    "runtime_agent_id": "sdk-developer:335f56b1-af87-42e9-ab00-63359bf80b83",
     "run_id": "e8f914ab-bcee-45f0-b48d-683db4d98f4c",
     "role": "developer",
     "read_roots": [
-      "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7/runs/e8f914ab-bcee-45f0-b48d-683db4d98f4c/worktrees/bridgit/e8f914ab-bcee-45f0-b48d-683db4d98f4c/task/collector-resolver",
+      "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7/runs/e8f914ab-bcee-45f0-b48d-683db4d98f4c/worktrees/bridgit/e8f914ab-bcee-45f0-b48d-683db4d98f4c/task/cli-scan-and-isolation",
       "/Users/iliaglushkov/Documents/sandbox/contractor",
       "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7/runs/e8f914ab-bcee-45f0-b48d-683db4d98f4c",
       "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7/runs/e8f914ab-bcee-45f0-b48d-683db4d98f4c/artifacts",
@@ -12,14 +12,14 @@
       "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7"
     ],
     "write_roots": [
-      "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7/runs/e8f914ab-bcee-45f0-b48d-683db4d98f4c/worktrees/bridgit/e8f914ab-bcee-45f0-b48d-683db4d98f4c/task/collector-resolver"
+      "/Users/iliaglushkov/.amneboard/workspaces/ea2c1ce7-180a-4682-8a11-22e47a4fc892/sessions/e598a3d9-e934-4000-8140-2dafa7f8d2d7/runs/e8f914ab-bcee-45f0-b48d-683db4d98f4c/worktrees/bridgit/e8f914ab-bcee-45f0-b48d-683db4d98f4c/task/cli-scan-and-isolation"
     ],
-    "scope_label": "collector-resolver",
+    "scope_label": "cli-scan-and-isolation",
     "parent_agent_id": null,
     "active": false
   },
   {
-    "runtime_agent_id": "developer-verify:sdk-developer-fb05eb40-7f16-4302-9717-3a03d486a168",
+    "runtime_agent_id": "developer-verify:sdk-developer-335f56b1-af87-42e9-ab00-63359bf80b83",
     "run_id": "e8f914ab-bcee-45f0-b48d-683db4d98f4c",
     "role": "reviewer",
     "read_roots": [
@@ -31,7 +31,7 @@
     ],
     "write_roots": [],
     "scope_label": null,
-    "parent_agent_id": "sdk-developer:fb05eb40-7f16-4302-9717-3a03d486a168",
+    "parent_agent_id": "sdk-developer:335f56b1-af87-42e9-ab00-63359bf80b83",
     "active": false
   }
 ]

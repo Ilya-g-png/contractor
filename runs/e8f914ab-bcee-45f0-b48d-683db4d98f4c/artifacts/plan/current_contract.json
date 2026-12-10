@@ -1,18 +1,18 @@
 {
-  "contract_id": "contract-0004",
+  "contract_id": "contract-0005",
   "selected_item_ids": [
-    "collector-resolver"
+    "cli-scan-and-isolation"
   ],
   "selected_task_ids": [
-    "collector-resolver"
+    "cli-scan-and-isolation"
   ],
   "review_required": true,
   "reason": "Continue implementation of the selected acceptance item until criteria pass.",
   "criteria": [
-    "collect_python_imports(cfg) in scanner/src/dogwatch/collector/resolver.py (re-exported in scanner/src/dogwatch/collector/__init__.py with __all__ = ['CollectionResult', 'DiscoveredModule', 'ImportEdge', 'LocalModuleIndex', 'collect_python_imports']) completes discover_packages(cfg) across all declared cfg.packages before resolving imports in any file, returning CollectionResult with canonically sorted modules, edges, and sort_diagnostics-ordered diagnostics",
-    "resolve_file_imports(source_file, items, module_index) resolves direct import items to target_module == qualified_name == item.imported_name, skips from __future__ import ... with zero edges and zero diagnostics, resolves from <base> import * to target_module == qualified_name == base, and disambiguates from <base> import <name> to target_module == qualified_name == f'{base}.{name}' when f'{base}.{name}' in module_index (including excluded local submodules and implicit namespace packages) versus (target_module=base, qualified_name=f'{base}.{name}') otherwise",
-    "Relative from imports (level >= 1) anchor at parts when source_file.is_package is True and parts[:-1] when False; climbing above source_file.top_package (keep < 1) emits zero edges and exactly one error diagnostic with id == 'import-unresolvable' per (stmt_line, stmt_col) statement formatted as '{source_file.path}:{item.stmt_line}: relative import climbs above top-level package \\'{source_file.top_package}\\'' while continuing to resolve remaining imports in the file and project",
-    "Every .py file under scanner/src/dogwatch/collector/ imports only sys.stdlib_module_names | {'dogwatch'} and respects the internal subpackage DAG, verified in scanner/tests/collector/test_resolver.py",
+    "scan(cfg: DogwatchConfig) -> tuple[tuple[Finding, ...], tuple[Diagnostic, ...]] in scanner/src/dogwatch/cli.py calls collect_python_imports(cfg) and returns ((), result.diagnostics), preserving its exact signature and surfacing collection error diagnostics through dogwatch check with schema-valid 0.3 report status == 'inconclusive', findings == [], canonically sorted diagnostics, mirrored stderr lines, and exit code 2 in scanner/tests/test_cli.py",
+    "scanner/tests/test_trust_boundary.py verifies package-scoped read-only isolation on minimal, full-surface, symlinks, and out-of-package files (os.scandir strictly under declared <root>/<name>, zero os.listdir calls, read-only opens strictly on non-excluded .py files under <root>/<name>, zero opens on excluded src/bookshop/legacy/** files, zero symlink traversals/opens, zero imported user modules in sys.modules, and zero network connections)",
+    "README.md documents V1 Python static-import scanner guarantees, explicitly stating that static TYPE_CHECKING imports are scanned and that dynamic imports and runtime module loading (importlib.import_module, __import__, exec/eval, plugin/entry-point loaders, sys.modules/sys.path mutation, .pyi stubs, and imports inside excluded or out-of-package files) are unsupported outside the V1 guarantee, verified by automated assertions in scanner/tests/test_cli.py",
+    "Peak child RSS in scanner/tests/test_resources.py stays <= 200 MB and fixtures/minimal/expected-report.json and fixtures/full-surface/expected-report.json remain byte-for-byte unchanged",
     "make lint-scanner, make test-scanner, and make test-fixtures exit with code 0"
   ]
 }
