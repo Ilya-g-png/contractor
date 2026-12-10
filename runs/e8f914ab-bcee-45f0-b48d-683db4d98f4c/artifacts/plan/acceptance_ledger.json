@@ -131,13 +131,18 @@
         "make lint-scanner, make test-scanner, and make test-fixtures exit with code 0"
       ],
       "review_required": true,
-      "status": "pending",
+      "status": "passed",
       "last_verification": {
-        "passed": false,
-        "evidence": [],
-        "verified_at": null
+        "passed": true,
+        "evidence": [
+          "Accept task cli-scan-and-isolation (commit 20aeb82): collect_python_imports(cfg) is cleanly wired into cli.scan(cfg) with its exact signature preserved, collection diagnostics surface end-to-end through dogwatch check as schema-valid 0.3 inconclusive reports (exit code 2), package-scoped read-only isolation and V1 static-import README guarantees are thoroughly verified by automated tests, golden fixtures remain byte-for-byte unchanged, and all lint/typecheck/test suites pass.",
+          "Inspected commit 20aeb82 on branch bridgit/e8f914ab-bcee-45f0-b48d-683db4d98f4c/task/cli-scan-and-isolation directly via git_inspect (log, diff, show) across all four modified files (README.md, scanner/src/dogwatch/cli.py, scanner/tests/test_cli.py, scanner/tests/test_trust_boundary.py), the upstream collector modules (discovery.py, parser.py, resolver.py), test_module_structure.py, test_resources.py, and fixtures/.",
+          "Adjudicated verification_disposition='inconclusive': runtime verification_attempts[0] passed with exit code 0 across all 9 commands (including scanner ruff check, mypy strict on 63 files, and pytest running all 753 scanner + golden fixture tests), and direct code inspection confirms every acceptance criterion is satisfied.",
+          "e8f914ab-bcee-45f0-b48d-683db4d98f4c/reviewer_decision.json"
+        ],
+        "verified_at": "2026-12-10T17:02:55.675109Z"
       },
-      "last_findings_fingerprint": null,
+      "last_findings_fingerprint": "none",
       "attempts_since_progress": 0,
       "blocked_criteria": []
     },
@@ -167,5 +172,5 @@
     }
   ],
   "created_at": "2026-12-10T15:43:47.935538Z",
-  "updated_at": "2026-12-10T16:44:10.551857Z"
+  "updated_at": "2026-12-10T17:02:55.675132Z"
 }

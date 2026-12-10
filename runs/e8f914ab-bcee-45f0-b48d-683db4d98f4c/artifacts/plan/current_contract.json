@@ -1,18 +1,18 @@
 {
-  "contract_id": "contract-0005",
+  "contract_id": "contract-0006",
   "selected_item_ids": [
-    "cli-scan-and-isolation"
+    "collector-fixture-matrix"
   ],
   "selected_task_ids": [
-    "cli-scan-and-isolation"
+    "collector-fixture-matrix"
   ],
   "review_required": true,
   "reason": "Continue implementation of the selected acceptance item until criteria pass.",
   "criteria": [
-    "scan(cfg: DogwatchConfig) -> tuple[tuple[Finding, ...], tuple[Diagnostic, ...]] in scanner/src/dogwatch/cli.py calls collect_python_imports(cfg) and returns ((), result.diagnostics), preserving its exact signature and surfacing collection error diagnostics through dogwatch check with schema-valid 0.3 report status == 'inconclusive', findings == [], canonically sorted diagnostics, mirrored stderr lines, and exit code 2 in scanner/tests/test_cli.py",
-    "scanner/tests/test_trust_boundary.py verifies package-scoped read-only isolation on minimal, full-surface, symlinks, and out-of-package files (os.scandir strictly under declared <root>/<name>, zero os.listdir calls, read-only opens strictly on non-excluded .py files under <root>/<name>, zero opens on excluded src/bookshop/legacy/** files, zero symlink traversals/opens, zero imported user modules in sys.modules, and zero network connections)",
-    "README.md documents V1 Python static-import scanner guarantees, explicitly stating that static TYPE_CHECKING imports are scanned and that dynamic imports and runtime module loading (importlib.import_module, __import__, exec/eval, plugin/entry-point loaders, sys.modules/sys.path mutation, .pyi stubs, and imports inside excluded or out-of-package files) are unsupported outside the V1 guarantee, verified by automated assertions in scanner/tests/test_cli.py",
-    "Peak child RSS in scanner/tests/test_resources.py stays <= 200 MB and fixtures/minimal/expected-report.json and fixtures/full-surface/expected-report.json remain byte-for-byte unchanged",
+    "scanner/pyproject.toml configures tool-only exclusions for tests/collector/fixtures ([tool.ruff] extend-exclude, [tool.mypy] exclude, and [tool.pytest.ini_options] norecursedirs) while keeping [project] dependencies == ['pyyaml==6.0.3'] unchanged so scanner/tests/test_isolation.py passes",
+    "Static .py fixture trees and scanner/tests/collector/fixtures/README.md under scanner/tests/collector/fixtures/ cover every supported V1 resolution form (top-level absolute module/submodule imports, multi-item and parenthesized multiline imports, single-dot and multi-dot relative imports across regular modules, __init__.py, and implicit namespace subpackages, as aliases, from <package> import <submodule> vs. <attribute> disambiguation including excluded broken local submodules and external symbols, wildcard * imports, from __future__ imports, nested lexical scopes, positive vs. negative/compound/else TYPE_CHECKING blocks, duplicate target imports, dynamic-import non-guessing, and import-unresolvable / source-syntax-invalid diagnostics) with pinned expected (source_module, target_module, qualified_name, path, line, column, type_checking) JSON outputs",
+    "scanner/tests/collector/test_fixture_matrix.py passes both unmarked in-process verification (make test-scanner) and @pytest.mark.golden subprocess sweeps (make test-fixtures) across all 5 (TZ, LC_ALL, LANG, HOME, PYTHONHASHSEED, cwd) environment variants from scanner/tests/golden/harness.py, asserting byte-identical CollectionResult serialization, zero fixture file mutations, and zero host-path leaks",
+    "Repo-root golden files under fixtures/ remain byte-for-byte unchanged",
     "make lint-scanner, make test-scanner, and make test-fixtures exit with code 0"
   ]
 }
