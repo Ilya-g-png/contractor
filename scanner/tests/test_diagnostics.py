@@ -12,7 +12,9 @@ from dogwatch.diagnostics import (
     EXIT_ERROR,
     EXIT_GATE_FAILED,
     EXIT_OK,
+    IMPORT_UNRESOLVABLE,
     SOURCE_SYNTAX_INVALID,
+    SOURCE_UNREADABLE,
     Diagnostic,
     DogwatchError,
     Severity,
@@ -96,13 +98,22 @@ def test_diagnostic_has_exactly_the_four_fields() -> None:
 
 
 def test_scanner_diagnostic_id_constants() -> None:
-    ids = (CONFIG_NOT_FOUND, CONFIG_INVALID, EXCLUDE_UNMATCHED, SOURCE_SYNTAX_INVALID)
+    ids = (
+        CONFIG_NOT_FOUND,
+        CONFIG_INVALID,
+        EXCLUDE_UNMATCHED,
+        SOURCE_SYNTAX_INVALID,
+        SOURCE_UNREADABLE,
+        IMPORT_UNRESOLVABLE,
+    )
 
     assert ids == (
         "config-not-found",
         "config-invalid",
         "exclude-unmatched",
         "source-syntax-invalid",
+        "source-unreadable",
+        "import-unresolvable",
     )
     assert all(KEBAB.match(i) for i in ids)
 

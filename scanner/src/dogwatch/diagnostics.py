@@ -8,6 +8,8 @@ CONFIG_NOT_FOUND: Final[str] = "config-not-found"
 CONFIG_INVALID: Final[str] = "config-invalid"
 EXCLUDE_UNMATCHED: Final[str] = "exclude-unmatched"
 SOURCE_SYNTAX_INVALID: Final[str] = "source-syntax-invalid"
+SOURCE_UNREADABLE: Final[str] = "source-unreadable"
+IMPORT_UNRESOLVABLE: Final[str] = "import-unresolvable"
 
 EXIT_OK: Final = 0
 EXIT_GATE_FAILED: Final = 1  # emitted when the report status is "fail"
