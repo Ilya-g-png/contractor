@@ -1,0 +1,4 @@
+[python]
+packages = [
+    { name = "app", root = "src" },
+]

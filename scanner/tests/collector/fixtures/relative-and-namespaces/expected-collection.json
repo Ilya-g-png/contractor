@@ -1,0 +1,288 @@
+{
+  "module_index": [
+    "pkg",
+    "pkg.ns",
+    "pkg.ns.deep",
+    "pkg.ns.deep.item",
+    "pkg.ns.leaf",
+    "pkg.shared",
+    "pkg.sub",
+    "pkg.sub.helper",
+    "pkg.sub.worker"
+  ],
+  "modules": [
+    {
+      "module_name": "pkg",
+      "path": "src/pkg/__init__.py",
+      "is_package": true,
+      "is_excluded": false
+    },
+    {
+      "module_name": "pkg.ns",
+      "path": null,
+      "is_package": true,
+      "is_excluded": false
+    },
+    {
+      "module_name": "pkg.ns.deep",
+      "path": null,
+      "is_package": true,
+      "is_excluded": false
+    },
+    {
+      "module_name": "pkg.ns.deep.item",
+      "path": "src/pkg/ns/deep/item.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "pkg.ns.leaf",
+      "path": "src/pkg/ns/leaf.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "pkg.shared",
+      "path": "src/pkg/shared.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "pkg.sub",
+      "path": "src/pkg/sub/__init__.py",
+      "is_package": true,
+      "is_excluded": false
+    },
+    {
+      "module_name": "pkg.sub.helper",
+      "path": "src/pkg/sub/helper.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "pkg.sub.worker",
+      "path": "src/pkg/sub/worker.py",
+      "is_package": false,
+      "is_excluded": false
+    }
+  ],
+  "edges": [
+    {
+      "source_module": "pkg",
+      "target_module": "pkg.shared",
+      "qualified_name": "pkg.shared",
+      "path": "src/pkg/__init__.py",
+      "line": 1,
+      "column": 15,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg",
+      "target_module": "pkg.sub.worker",
+      "qualified_name": "pkg.sub.worker",
+      "path": "src/pkg/__init__.py",
+      "line": 2,
+      "column": 18,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.ns.deep.item",
+      "target_module": "pkg.ns.leaf",
+      "qualified_name": "pkg.ns.leaf",
+      "path": "src/pkg/ns/deep/item.py",
+      "line": 1,
+      "column": 16,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.ns.deep.item",
+      "target_module": "pkg.shared",
+      "qualified_name": "pkg.shared",
+      "path": "src/pkg/ns/deep/item.py",
+      "line": 2,
+      "column": 17,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.ns.deep.item",
+      "target_module": "pkg.sub.worker",
+      "qualified_name": "pkg.sub.worker",
+      "path": "src/pkg/ns/deep/item.py",
+      "line": 3,
+      "column": 20,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.ns.leaf",
+      "target_module": "pkg.ns.deep",
+      "qualified_name": "pkg.ns.deep",
+      "path": "src/pkg/ns/leaf.py",
+      "line": 1,
+      "column": 15,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.ns.leaf",
+      "target_module": "pkg.ns.deep.item",
+      "qualified_name": "pkg.ns.deep.item",
+      "path": "src/pkg/ns/leaf.py",
+      "line": 2,
+      "column": 19,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.ns.leaf",
+      "target_module": "pkg.shared",
+      "qualified_name": "pkg.shared",
+      "path": "src/pkg/ns/leaf.py",
+      "line": 3,
+      "column": 16,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.ns.leaf",
+      "target_module": "pkg.shared",
+      "qualified_name": "pkg.shared.Config",
+      "path": "src/pkg/ns/leaf.py",
+      "line": 4,
+      "column": 22,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.shared",
+      "target_module": "pkg.ns",
+      "qualified_name": "pkg.ns",
+      "path": "src/pkg/shared.py",
+      "line": 1,
+      "column": 15,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.shared",
+      "target_module": "pkg.ns.leaf",
+      "qualified_name": "pkg.ns.leaf",
+      "path": "src/pkg/shared.py",
+      "line": 2,
+      "column": 17,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.shared",
+      "target_module": "pkg.ns.deep.item",
+      "qualified_name": "pkg.ns.deep.item",
+      "path": "src/pkg/shared.py",
+      "line": 3,
+      "column": 22,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.sub",
+      "target_module": "pkg.sub.helper",
+      "qualified_name": "pkg.sub.helper",
+      "path": "src/pkg/sub/__init__.py",
+      "line": 1,
+      "column": 15,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.sub",
+      "target_module": "pkg.sub.helper",
+      "qualified_name": "pkg.sub.helper.compute",
+      "path": "src/pkg/sub/__init__.py",
+      "line": 2,
+      "column": 21,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.sub",
+      "target_module": "pkg.shared",
+      "qualified_name": "pkg.shared",
+      "path": "src/pkg/sub/__init__.py",
+      "line": 3,
+      "column": 16,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.sub.worker",
+      "target_module": "pkg.sub.helper",
+      "qualified_name": "pkg.sub.helper",
+      "path": "src/pkg/sub/worker.py",
+      "line": 1,
+      "column": 15,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.sub.worker",
+      "target_module": "pkg.sub.helper",
+      "qualified_name": "pkg.sub.helper",
+      "path": "src/pkg/sub/worker.py",
+      "line": 2,
+      "column": 15,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.sub.worker",
+      "target_module": "pkg.sub.helper",
+      "qualified_name": "pkg.sub.helper.compute",
+      "path": "src/pkg/sub/worker.py",
+      "line": 3,
+      "column": 21,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.sub.worker",
+      "target_module": "pkg.shared",
+      "qualified_name": "pkg.shared",
+      "path": "src/pkg/sub/worker.py",
+      "line": 4,
+      "column": 16,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.sub.worker",
+      "target_module": "pkg.shared",
+      "qualified_name": "pkg.shared.Config",
+      "path": "src/pkg/sub/worker.py",
+      "line": 5,
+      "column": 22,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.sub.worker",
+      "target_module": "pkg.sub",
+      "qualified_name": "pkg.sub",
+      "path": "src/pkg/sub/worker.py",
+      "line": 6,
+      "column": 15,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.sub.worker",
+      "target_module": "pkg.shared",
+      "qualified_name": "pkg.shared",
+      "path": "src/pkg/sub/worker.py",
+      "line": 7,
+      "column": 22,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.sub.worker",
+      "target_module": "pkg.shared",
+      "qualified_name": "pkg.shared",
+      "path": "src/pkg/sub/worker.py",
+      "line": 8,
+      "column": 24,
+      "type_checking": false
+    },
+    {
+      "source_module": "pkg.sub.worker",
+      "target_module": "os.path",
+      "qualified_name": "os.path",
+      "path": "src/pkg/sub/worker.py",
+      "line": 9,
+      "column": 21,
+      "type_checking": false
+    }
+  ],
+  "diagnostics": []
+}

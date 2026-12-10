@@ -1,0 +1,157 @@
+{
+  "module_index": [
+    "shop",
+    "shop.api",
+    "shop.billing",
+    "shop.billing.invoice",
+    "shop.billing.ledger",
+    "shop.legacy",
+    "shop.legacy.broken"
+  ],
+  "modules": [
+    {
+      "module_name": "shop",
+      "path": "src/shop/__init__.py",
+      "is_package": true,
+      "is_excluded": false
+    },
+    {
+      "module_name": "shop.api",
+      "path": "src/shop/api.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "shop.billing",
+      "path": "src/shop/billing/__init__.py",
+      "is_package": true,
+      "is_excluded": false
+    },
+    {
+      "module_name": "shop.billing.invoice",
+      "path": "src/shop/billing/invoice.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "shop.billing.ledger",
+      "path": "src/shop/billing/ledger.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "shop.legacy",
+      "path": "src/shop/legacy/__init__.py",
+      "is_package": true,
+      "is_excluded": true
+    },
+    {
+      "module_name": "shop.legacy.broken",
+      "path": "src/shop/legacy/broken.py",
+      "is_package": false,
+      "is_excluded": true
+    }
+  ],
+  "edges": [
+    {
+      "source_module": "shop.api",
+      "target_module": "shop.billing.ledger",
+      "qualified_name": "shop.billing.ledger",
+      "path": "src/shop/api.py",
+      "line": 1,
+      "column": 26,
+      "type_checking": false
+    },
+    {
+      "source_module": "shop.api",
+      "target_module": "shop.billing",
+      "qualified_name": "shop.billing.CURRENCY",
+      "path": "src/shop/api.py",
+      "line": 2,
+      "column": 26,
+      "type_checking": false
+    },
+    {
+      "source_module": "shop.api",
+      "target_module": "shop.billing.ledger",
+      "qualified_name": "shop.billing.ledger",
+      "path": "src/shop/api.py",
+      "line": 3,
+      "column": 26,
+      "type_checking": false
+    },
+    {
+      "source_module": "shop.api",
+      "target_module": "shop.billing",
+      "qualified_name": "shop.billing.CURRENCY",
+      "path": "src/shop/api.py",
+      "line": 3,
+      "column": 34,
+      "type_checking": false
+    },
+    {
+      "source_module": "shop.api",
+      "target_module": "shop.billing.invoice",
+      "qualified_name": "shop.billing.invoice",
+      "path": "src/shop/api.py",
+      "line": 3,
+      "column": 44,
+      "type_checking": false
+    },
+    {
+      "source_module": "shop.api",
+      "target_module": "shop.legacy.broken",
+      "qualified_name": "shop.legacy.broken",
+      "path": "src/shop/api.py",
+      "line": 4,
+      "column": 25,
+      "type_checking": false
+    },
+    {
+      "source_module": "shop.api",
+      "target_module": "shop.legacy",
+      "qualified_name": "shop.legacy.NOT_A_MODULE",
+      "path": "src/shop/api.py",
+      "line": 5,
+      "column": 25,
+      "type_checking": false
+    },
+    {
+      "source_module": "shop.api",
+      "target_module": "pathlib",
+      "qualified_name": "pathlib.Path",
+      "path": "src/shop/api.py",
+      "line": 6,
+      "column": 21,
+      "type_checking": false
+    },
+    {
+      "source_module": "shop.api",
+      "target_module": "collections.abc",
+      "qualified_name": "collections.abc.Mapping",
+      "path": "src/shop/api.py",
+      "line": 7,
+      "column": 29,
+      "type_checking": false
+    },
+    {
+      "source_module": "shop.api",
+      "target_module": "collections.abc",
+      "qualified_name": "collections.abc.Sequence",
+      "path": "src/shop/api.py",
+      "line": 7,
+      "column": 38,
+      "type_checking": false
+    },
+    {
+      "source_module": "shop.api",
+      "target_module": "os.path",
+      "qualified_name": "os.path.join",
+      "path": "src/shop/api.py",
+      "line": 8,
+      "column": 21,
+      "type_checking": false
+    }
+  ],
+  "diagnostics": []
+}

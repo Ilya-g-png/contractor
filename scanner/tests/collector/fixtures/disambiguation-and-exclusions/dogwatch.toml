@@ -1,0 +1,7 @@
+[python]
+packages = [
+    { name = "shop", root = "src" },
+]
+exclude = [
+    "src/shop/legacy/**",
+]

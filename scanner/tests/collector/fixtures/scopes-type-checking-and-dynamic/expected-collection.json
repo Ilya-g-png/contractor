@@ -1,0 +1,395 @@
+{
+  "module_index": [
+    "app",
+    "app.dynamic_cases",
+    "app.scopes",
+    "app.targets",
+    "app.type_checking_cases"
+  ],
+  "modules": [
+    {
+      "module_name": "app",
+      "path": "src/app/__init__.py",
+      "is_package": true,
+      "is_excluded": false
+    },
+    {
+      "module_name": "app.dynamic_cases",
+      "path": "src/app/dynamic_cases.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "app.scopes",
+      "path": "src/app/scopes.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "app.targets",
+      "path": "src/app/targets.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "app.type_checking_cases",
+      "path": "src/app/type_checking_cases.py",
+      "is_package": false,
+      "is_excluded": false
+    }
+  ],
+  "edges": [
+    {
+      "source_module": "app.dynamic_cases",
+      "target_module": "importlib",
+      "qualified_name": "importlib",
+      "path": "src/app/dynamic_cases.py",
+      "line": 1,
+      "column": 8,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "os",
+      "qualified_name": "os",
+      "path": "src/app/scopes.py",
+      "line": 2,
+      "column": 12,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "app.targets",
+      "qualified_name": "app.targets.Alpha",
+      "path": "src/app/scopes.py",
+      "line": 3,
+      "column": 29,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "app.targets",
+      "qualified_name": "app.targets",
+      "path": "src/app/scopes.py",
+      "line": 7,
+      "column": 19,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "json",
+      "qualified_name": "json",
+      "path": "src/app/scopes.py",
+      "line": 11,
+      "column": 12,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "app.targets",
+      "qualified_name": "app.targets.Beta",
+      "path": "src/app/scopes.py",
+      "line": 14,
+      "column": 33,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "math",
+      "qualified_name": "math",
+      "path": "src/app/scopes.py",
+      "line": 19,
+      "column": 16,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "statistics",
+      "qualified_name": "statistics",
+      "path": "src/app/scopes.py",
+      "line": 21,
+      "column": 16,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "itertools",
+      "qualified_name": "itertools",
+      "path": "src/app/scopes.py",
+      "line": 24,
+      "column": 16,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "functools",
+      "qualified_name": "functools",
+      "path": "src/app/scopes.py",
+      "line": 26,
+      "column": 16,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "time",
+      "qualified_name": "time",
+      "path": "src/app/scopes.py",
+      "line": 29,
+      "column": 16,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "contextlib",
+      "qualified_name": "contextlib",
+      "path": "src/app/scopes.py",
+      "line": 32,
+      "column": 16,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "pathlib",
+      "qualified_name": "pathlib",
+      "path": "src/app/scopes.py",
+      "line": 35,
+      "column": 16,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "traceback",
+      "qualified_name": "traceback",
+      "path": "src/app/scopes.py",
+      "line": 37,
+      "column": 16,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "logging",
+      "qualified_name": "logging",
+      "path": "src/app/scopes.py",
+      "line": 39,
+      "column": 16,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "sys",
+      "qualified_name": "sys",
+      "path": "src/app/scopes.py",
+      "line": 41,
+      "column": 16,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "re",
+      "qualified_name": "re",
+      "path": "src/app/scopes.py",
+      "line": 45,
+      "column": 20,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.scopes",
+      "target_module": "string",
+      "qualified_name": "string",
+      "path": "src/app/scopes.py",
+      "line": 47,
+      "column": 20,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "typing",
+      "qualified_name": "typing",
+      "path": "src/app/type_checking_cases.py",
+      "line": 1,
+      "column": 8,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "typing",
+      "qualified_name": "typing",
+      "path": "src/app/type_checking_cases.py",
+      "line": 2,
+      "column": 8,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "typing",
+      "qualified_name": "typing.TYPE_CHECKING",
+      "path": "src/app/type_checking_cases.py",
+      "line": 3,
+      "column": 20,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "typing",
+      "qualified_name": "typing.TYPE_CHECKING",
+      "path": "src/app/type_checking_cases.py",
+      "line": 3,
+      "column": 35,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "typing_extensions",
+      "qualified_name": "typing_extensions",
+      "path": "src/app/type_checking_cases.py",
+      "line": 4,
+      "column": 8,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "typing_extensions",
+      "qualified_name": "typing_extensions.TYPE_CHECKING",
+      "path": "src/app/type_checking_cases.py",
+      "line": 5,
+      "column": 31,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "app.targets",
+      "qualified_name": "app.targets.Alpha",
+      "path": "src/app/type_checking_cases.py",
+      "line": 7,
+      "column": 25,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "app.targets",
+      "qualified_name": "app.targets.Alpha",
+      "path": "src/app/type_checking_cases.py",
+      "line": 10,
+      "column": 29,
+      "type_checking": true
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "decimal",
+      "qualified_name": "decimal",
+      "path": "src/app/type_checking_cases.py",
+      "line": 12,
+      "column": 16,
+      "type_checking": true
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "fractions",
+      "qualified_name": "fractions",
+      "path": "src/app/type_checking_cases.py",
+      "line": 14,
+      "column": 16,
+      "type_checking": true
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "csv",
+      "qualified_name": "csv",
+      "path": "src/app/type_checking_cases.py",
+      "line": 16,
+      "column": 12,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "uuid",
+      "qualified_name": "uuid",
+      "path": "src/app/type_checking_cases.py",
+      "line": 19,
+      "column": 12,
+      "type_checking": true
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "datetime",
+      "qualified_name": "datetime",
+      "path": "src/app/type_checking_cases.py",
+      "line": 22,
+      "column": 12,
+      "type_checking": true
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "collections",
+      "qualified_name": "collections",
+      "path": "src/app/type_checking_cases.py",
+      "line": 25,
+      "column": 12,
+      "type_checking": true
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "zoneinfo",
+      "qualified_name": "zoneinfo",
+      "path": "src/app/type_checking_cases.py",
+      "line": 28,
+      "column": 12,
+      "type_checking": true
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "enum",
+      "qualified_name": "enum",
+      "path": "src/app/type_checking_cases.py",
+      "line": 31,
+      "column": 12,
+      "type_checking": true
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "bisect",
+      "qualified_name": "bisect",
+      "path": "src/app/type_checking_cases.py",
+      "line": 34,
+      "column": 12,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "heapq",
+      "qualified_name": "heapq",
+      "path": "src/app/type_checking_cases.py",
+      "line": 37,
+      "column": 12,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "array",
+      "qualified_name": "array",
+      "path": "src/app/type_checking_cases.py",
+      "line": 40,
+      "column": 12,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "pickle",
+      "qualified_name": "pickle",
+      "path": "src/app/type_checking_cases.py",
+      "line": 45,
+      "column": 16,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.type_checking_cases",
+      "target_module": "shelve",
+      "qualified_name": "shelve",
+      "path": "src/app/type_checking_cases.py",
+      "line": 51,
+      "column": 16,
+      "type_checking": false
+    }
+  ],
+  "diagnostics": []
+}

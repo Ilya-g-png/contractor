@@ -27,6 +27,7 @@ required-version = ">=0.12.0,<0.13.0"
 
 [tool.ruff]
 target-version = "py311"
+extend-exclude = ["tests/collector/fixtures"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B"]
@@ -35,10 +36,12 @@ select = ["E", "F", "W", "I", "UP", "B"]
 python_version = "3.11"
 strict = true
 files = ["src", "tests"]
+exclude = ["^tests/collector/fixtures/"]
 
 [tool.pytest.ini_options]
 addopts = "--strict-markers"
 testpaths = ["tests"]
+norecursedirs = ["tests/collector/fixtures"]
 markers = [
     "golden: byte-exact fixture golden-file tests (run by `make test-fixtures`)",
 ]

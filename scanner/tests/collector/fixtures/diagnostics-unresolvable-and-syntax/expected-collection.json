@@ -1,0 +1,103 @@
+{
+  "module_index": [
+    "diag",
+    "diag.bad_rel",
+    "diag.broken_syntax",
+    "diag.good",
+    "diag.sub",
+    "diag.sub.deep_rel"
+  ],
+  "modules": [
+    {
+      "module_name": "diag",
+      "path": "src/diag/__init__.py",
+      "is_package": true,
+      "is_excluded": false
+    },
+    {
+      "module_name": "diag.bad_rel",
+      "path": "src/diag/bad_rel.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "diag.broken_syntax",
+      "path": "src/diag/broken_syntax.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "diag.good",
+      "path": "src/diag/good.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "diag.sub",
+      "path": "src/diag/sub/__init__.py",
+      "is_package": true,
+      "is_excluded": false
+    },
+    {
+      "module_name": "diag.sub.deep_rel",
+      "path": "src/diag/sub/deep_rel.py",
+      "is_package": false,
+      "is_excluded": false
+    }
+  ],
+  "edges": [
+    {
+      "source_module": "diag.bad_rel",
+      "target_module": "diag.good",
+      "qualified_name": "diag.good",
+      "path": "src/diag/bad_rel.py",
+      "line": 3,
+      "column": 8,
+      "type_checking": false
+    },
+    {
+      "source_module": "diag.good",
+      "target_module": "os",
+      "qualified_name": "os",
+      "path": "src/diag/good.py",
+      "line": 1,
+      "column": 8,
+      "type_checking": false
+    },
+    {
+      "source_module": "diag.sub.deep_rel",
+      "target_module": "diag.good",
+      "qualified_name": "diag.good",
+      "path": "src/diag/sub/deep_rel.py",
+      "line": 2,
+      "column": 16,
+      "type_checking": false
+    }
+  ],
+  "diagnostics": [
+    {
+      "source": "dogwatch",
+      "id": "import-unresolvable",
+      "severity": "error",
+      "message": "src/diag/bad_rel.py:1: relative import climbs above top-level package 'diag'"
+    },
+    {
+      "source": "dogwatch",
+      "id": "import-unresolvable",
+      "severity": "error",
+      "message": "src/diag/bad_rel.py:2: relative import climbs above top-level package 'diag'"
+    },
+    {
+      "source": "dogwatch",
+      "id": "import-unresolvable",
+      "severity": "error",
+      "message": "src/diag/sub/deep_rel.py:1: relative import climbs above top-level package 'diag'"
+    },
+    {
+      "source": "dogwatch",
+      "id": "source-syntax-invalid",
+      "severity": "error",
+      "message": "src/diag/broken_syntax.py:1: invalid syntax"
+    }
+  ]
+}

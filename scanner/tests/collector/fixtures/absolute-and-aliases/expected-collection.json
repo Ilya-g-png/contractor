@@ -1,0 +1,177 @@
+{
+  "module_index": [
+    "app",
+    "app.core",
+    "app.domain",
+    "app.domain.models",
+    "app.domain.service",
+    "app.entry"
+  ],
+  "modules": [
+    {
+      "module_name": "app",
+      "path": "src/app/__init__.py",
+      "is_package": true,
+      "is_excluded": false
+    },
+    {
+      "module_name": "app.core",
+      "path": "src/app/core.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "app.domain",
+      "path": "src/app/domain/__init__.py",
+      "is_package": true,
+      "is_excluded": false
+    },
+    {
+      "module_name": "app.domain.models",
+      "path": "src/app/domain/models.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "app.domain.service",
+      "path": "src/app/domain/service.py",
+      "is_package": false,
+      "is_excluded": false
+    },
+    {
+      "module_name": "app.entry",
+      "path": "src/app/entry.py",
+      "is_package": false,
+      "is_excluded": false
+    }
+  ],
+  "edges": [
+    {
+      "source_module": "app.entry",
+      "target_module": "__future__",
+      "qualified_name": "__future__",
+      "path": "src/app/entry.py",
+      "line": 3,
+      "column": 8,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.entry",
+      "target_module": "os",
+      "qualified_name": "os",
+      "path": "src/app/entry.py",
+      "line": 4,
+      "column": 8,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.entry",
+      "target_module": "urllib.parse",
+      "qualified_name": "urllib.parse",
+      "path": "src/app/entry.py",
+      "line": 5,
+      "column": 8,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.entry",
+      "target_module": "json",
+      "qualified_name": "json",
+      "path": "src/app/entry.py",
+      "line": 6,
+      "column": 8,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.entry",
+      "target_module": "sys",
+      "qualified_name": "sys",
+      "path": "src/app/entry.py",
+      "line": 6,
+      "column": 14,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.entry",
+      "target_module": "app.core",
+      "qualified_name": "app.core",
+      "path": "src/app/entry.py",
+      "line": 7,
+      "column": 8,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.entry",
+      "target_module": "app.core",
+      "qualified_name": "app.core",
+      "path": "src/app/entry.py",
+      "line": 8,
+      "column": 8,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.entry",
+      "target_module": "app.domain.service",
+      "qualified_name": "app.domain.service",
+      "path": "src/app/entry.py",
+      "line": 9,
+      "column": 8,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.entry",
+      "target_module": "app.domain.models",
+      "qualified_name": "app.domain.models",
+      "path": "src/app/entry.py",
+      "line": 10,
+      "column": 24,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.entry",
+      "target_module": "app.domain.service",
+      "qualified_name": "app.domain.service",
+      "path": "src/app/entry.py",
+      "line": 10,
+      "column": 32,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.entry",
+      "target_module": "app.domain.models",
+      "qualified_name": "app.domain.models.Order",
+      "path": "src/app/entry.py",
+      "line": 12,
+      "column": 5,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.entry",
+      "target_module": "app.domain.models",
+      "qualified_name": "app.domain.models.Payment",
+      "path": "src/app/entry.py",
+      "line": 13,
+      "column": 5,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.entry",
+      "target_module": "app.domain.service",
+      "qualified_name": "app.domain.service.run",
+      "path": "src/app/entry.py",
+      "line": 15,
+      "column": 32,
+      "type_checking": false
+    },
+    {
+      "source_module": "app.entry",
+      "target_module": "app.core",
+      "qualified_name": "app.core",
+      "path": "src/app/entry.py",
+      "line": 16,
+      "column": 8,
+      "type_checking": false
+    }
+  ],
+  "diagnostics": []
+}
