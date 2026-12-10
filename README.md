@@ -41,6 +41,28 @@ make install   # install-scanner install-api install-web (uv sync --locked, pnpm
 - `make bench-api` load-tests `/api/v1/health` (needs `make run-api` in another terminal;
   CSVs go to `api/.bench/`). It is not part of `make test` or CI.
 
+## V1 Python static-import scanner guarantees
+
+Dogwatch's V1 Python collector statically parses `.py` source files inside declared
+`[[python.packages]]` directories without executing or importing user code:
+
+- **Supported static imports**: absolute imports, relative imports, import aliases,
+  `from package import submodule` forms (resolved against the local module index),
+  function/class/block-local static imports, and static `TYPE_CHECKING` imports
+  (for example `if TYPE_CHECKING:` or `if typing.TYPE_CHECKING:`), which are scanned.
+- **Diagnostics on unreadable or invalid files**: unreadable sources, syntactically
+  invalid Python files, and relative imports that climb above a declared top-level
+  package emit diagnostics and mark the report `inconclusive` (exit code `2`) rather
+  than crashing the scan.
+- **Unsupported (outside the V1 guarantee)**: dynamic imports and runtime module
+  loading are not guessed at and are unsupported outside the V1 guarantee, including:
+  - `importlib.import_module` and `__import__`
+  - `exec/eval`
+  - plugin/entry-point loaders
+  - `sys.modules/sys.path` mutation
+  - `.pyi` stubs
+  - imports inside excluded or out-of-package files
+
 ## Defaults
 
 - API: `http://127.0.0.1:8000`. Override with `DOGWATCH_API_HOST` and `DOGWATCH_API_PORT`

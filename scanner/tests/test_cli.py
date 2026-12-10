@@ -16,13 +16,20 @@ from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
 
 from dogwatch import cli
 from dogwatch.cli import main
+from dogwatch.collector import CollectionResult, collect_python_imports
 from dogwatch.config import DogwatchConfig, load_policy
-from dogwatch.diagnostics import SOURCE_SYNTAX_INVALID, Diagnostic
+from dogwatch.diagnostics import (
+    IMPORT_UNRESOLVABLE,
+    SOURCE_SYNTAX_INVALID,
+    SOURCE_UNREADABLE,
+    Diagnostic,
+)
 from dogwatch.openapi.runner import RunnerResult
 from dogwatch.openapi.tool import ToolResult
-from dogwatch.report import Finding, Locator, derive_status
+from dogwatch.report import Finding, Locator, derive_status, sort_diagnostics
 
 SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schemas" / "report-0.3.schema.json"
+README_PATH = Path(__file__).resolve().parents[2] / "README.md"
 MINIMAL = '[python]\n\n[[python.packages]]\nname = "acme_shop"\nroot = "src"\n'
 PACKAGE_MODULES = ("__init__.py", "orders.py", "payments.py")
 DIAGNOSTIC_LINE = re.compile(
@@ -1113,3 +1120,86 @@ def test_scan_seam_signature_and_default_result(tmp_path: Path) -> None:
     assert cli.scan.__module__ == "dogwatch.cli"
     assert list(inspect.signature(cli.scan).parameters) == ["cfg"]
     assert cli.scan(cfg) == ((), ())
+
+
+def test_scan_calls_collect_python_imports_and_returns_diagnostics(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    minimal_project(tmp_path)
+    (tmp_path / "src" / "acme_shop" / "orders.py").write_text(
+        "def broken(:\n", encoding="utf-8"
+    )
+    cfg = load_policy("dogwatch.toml")
+    called_with: list[DogwatchConfig] = []
+
+    def spy(config: DogwatchConfig) -> CollectionResult:
+        called_with.append(config)
+        return collect_python_imports(config)
+
+    monkeypatch.setattr(cli, "collect_python_imports", spy)
+
+    findings, diagnostics = cli.scan(cfg)
+
+    assert called_with == [cfg]
+    assert findings == ()
+    assert len(diagnostics) == 1
+    assert diagnostics[0].source == "dogwatch"
+    assert diagnostics[0].id == SOURCE_SYNTAX_INVALID
+    assert diagnostics[0].severity == "error"
+
+
+def test_check_surfaces_collection_diagnostics_inconclusive(
+    run: Callable[..., Run], tmp_path: Path
+) -> None:
+    minimal_project(tmp_path)
+    pkg = tmp_path / "src" / "acme_shop"
+    (pkg / "orders.py").write_text("def broken(:\n", encoding="utf-8")
+    (pkg / "payments.py").write_text("from .. import outside\n", encoding="utf-8")
+    os.mkfifo(pkg / "stream.py")
+
+    result = run("check", "--config", "dogwatch.toml", "--output", "report.json")
+
+    report = validate_report((tmp_path / "report.json").read_bytes())
+    assert result.code == 2
+    assert result.out == b""
+    assert report["status"] == "inconclusive"
+    assert report["findings"] == []
+
+    diagnostics = report["diagnostics"]
+    assert [d["id"] for d in diagnostics] == [
+        IMPORT_UNRESOLVABLE,
+        SOURCE_SYNTAX_INVALID,
+        SOURCE_UNREADABLE,
+    ]
+    assert all(
+        d["source"] == "dogwatch" and d["severity"] == "error" for d in diagnostics
+    )
+    parsed = [Diagnostic(**d) for d in diagnostics]
+    assert parsed == sort_diagnostics(parsed)
+    assert result.err.decode().splitlines() == [
+        f"dogwatch:{d['id']}: {d['message']}" for d in diagnostics
+    ]
+
+
+def test_readme_documents_v1_python_static_import_guarantees() -> None:
+    readme = README_PATH.read_text(encoding="utf-8")
+    normalized = " ".join(readme.replace("`", "").lower().split())
+
+    assert "## v1 python static-import scanner guarantees" in normalized
+    assert "type_checking" in normalized
+    assert "scanned" in normalized
+    assert "dynamic imports" in normalized
+    assert "runtime module loading" in normalized
+    assert "unsupported" in normalized
+    assert "outside the v1 guarantee" in normalized
+    for required_term in (
+        "importlib.import_module",
+        "__import__",
+        "exec/eval",
+        "plugin/entry-point loaders",
+        "sys.modules/sys.path",
+        ".pyi stubs",
+        "excluded",
+        "out-of-package",
+    ):
+        assert required_term in normalized, f"README.md missing {required_term!r}"

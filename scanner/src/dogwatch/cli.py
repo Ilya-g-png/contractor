@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import NoReturn
 
 from dogwatch import __version__
+from dogwatch.collector import collect_python_imports
 from dogwatch.config import DogwatchConfig, load_policy
 from dogwatch.diagnostics import (
     EXIT_ERROR,
@@ -81,7 +82,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 def scan(
     cfg: DogwatchConfig,
 ) -> tuple[tuple[Finding, ...], tuple[Diagnostic, ...]]:
-    return (), ()
+    result = collect_python_imports(cfg)
+    return (), result.diagnostics
 
 
 def _same_file(output_arg: str, config_arg: str) -> bool:
